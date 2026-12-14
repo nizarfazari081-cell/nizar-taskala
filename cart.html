@@ -1,0 +1,181 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keranjang &amp; Pembayaran - Nizar Taskala</title>
+  <meta name="description" content="Periksa keranjang belanja dan isi data pengiriman untuk menyelesaikan pesanan tas Nizar Taskala.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%232f4a3a'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='22' fill='%23f6f2ea' text-anchor='middle'%3ENT%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Nizar Taskala, kembali ke beranda">
+        <span class="brand-mark">NT</span>
+        <span class="brand-name">
+          NIZAR TASKALA
+          <small>Tas Kulit &amp; Kanvas</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="index.html">Produk</a>
+        <a href="cart.html" class="active" aria-current="page">Keranjang <span class="nav-badge" data-cart-count>0</span></a>
+        <a href="orders.html">Pesanan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="page-head cart-page-head">
+        <div>
+          <p class="eyebrow">Keranjang</p>
+          <h1>Selesaikan pesanan</h1>
+          <p>Ubah jumlah atau hapus barang, lalu isi data pengiriman. Subtotal, ongkir, dan total dihitung otomatis.</p>
+        </div>
+      </div>
+
+      <div class="cart-layout">
+        <section aria-labelledby="cartTitle">
+          <div class="panel">
+            <div class="panel-head">
+              <h2 id="cartTitle">Barang keranjang</h2>
+              <span class="count" id="cartItemCount">0 barang</span>
+            </div>
+            <div class="cart-list" id="cartList"></div>
+            <div class="empty-state" id="cartEmpty" hidden>
+              <h3>Keranjang masih kosong</h3>
+              <p>Pilih model tas yang diinginkan dari katalog, lalu klik tombol 'Tambah ke Keranjang'.</p>
+              <div class="empty-actions">
+                <a class="btn btn-primary" href="index.html">Lihat produk</a>
+                <a class="btn btn-ghost" href="index.html">← Belanja lagi</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="checkout-col">
+          <section class="panel summary" aria-labelledby="summaryTitle">
+            <h2 id="summaryTitle">Ringkasan pesanan</h2>
+            <div class="summary-row">
+              <span>Subtotal (<span id="sumCount">0</span> barang)</span>
+              <strong id="sumSubtotal">Rp 0</strong>
+            </div>
+            <div class="summary-row">
+              <span>Pengiriman</span>
+              <strong id="sumShipping">—</strong>
+            </div>
+            <div class="summary-total">
+              <span>Total bayar</span>
+              <strong id="sumTotal">Rp 0</strong>
+            </div>
+            <p class="summary-note">Ongkir dihitung dari metode pengiriman yang dipilih.</p>
+          </section>
+
+          <section class="panel" aria-labelledby="checkoutTitle">
+            <h2 class="form-section-title" id="checkoutTitle">Data pengiriman</h2>
+            <form id="checkoutForm" novalidate>
+              <div class="field" data-field="name">
+                <label for="name">Nama lengkap <span class="req">*</span></label>
+                <input id="name" name="name" type="text" autocomplete="name" aria-describedby="nameError" placeholder="Nama penerima" required>
+                <p class="field-error" id="nameError"></p>
+              </div>
+
+              <div class="field" data-field="phone">
+                <label for="phone">Nomor telepon <span class="req">*</span></label>
+                <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="phoneError" placeholder="Contoh: 0812 3456 7890" required>
+                <p class="field-error" id="phoneError"></p>
+              </div>
+
+              <div class="field" data-field="address">
+                <label for="address">Alamat pengiriman <span class="req">*</span></label>
+                <textarea id="address" name="address" rows="3" autocomplete="street-address" aria-describedby="addressError" placeholder="Jalan, nomor rumah, kelurahan, kota, kode pos" required></textarea>
+                <p class="field-error" id="addressError"></p>
+              </div>
+
+              <div class="field">
+                <label for="note">Catatan (opsional)</label>
+                <textarea id="note" name="note" rows="2" placeholder="Contoh: titip ke resepsionis"></textarea>
+              </div>
+
+              <fieldset class="field-group">
+                <legend>Pengiriman</legend>
+                <div class="option-group">
+                  <label class="option">
+                    <input type="radio" name="shipping" value="reguler" checked>
+                    <span class="option-text">Reguler<small>Estimasi 2 sampai 4 hari kerja</small></span>
+                    <span class="option-price">Gratis</span>
+                  </label>
+                  <label class="option">
+                    <input type="radio" name="shipping" value="cepat">
+                    <span class="option-text">Cepat<small>Estimasi 1 sampai 2 hari kerja</small></span>
+                    <span class="option-price">Rp 5.000</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="field-group">
+                <legend>Pembayaran</legend>
+                <div class="option-group">
+                  <label class="option">
+                    <input type="radio" name="payment" value="transfer" checked>
+                    <span class="option-text">Transfer bank<small>BCA / BRI</small></span>
+                    <span class="option-price">Manual</span>
+                  </label>
+                  <label class="option">
+                    <input type="radio" name="payment" value="ewallet">
+                    <span class="option-text">Dompet digital<small>DANA / OVO</small></span>
+                    <span class="option-price">Instan</span>
+                  </label>
+                  <label class="option">
+                    <input type="radio" name="payment" value="qris">
+                    <span class="option-text">QRIS<small>Pindai kode QR</small></span>
+                    <span class="option-price">Instan</span>
+                  </label>
+                  <label class="option">
+                    <input type="radio" name="payment" value="cod">
+                    <span class="option-text">Bayar di tempat<small>Hanya area Bandung</small></span>
+                    <span class="option-price">Tunai</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="payment-details" id="paymentDetails" aria-live="polite"></div>
+
+              <button class="btn btn-primary btn-block checkout-submit" id="checkoutSubmit" type="submit">Buat pesanan</button>
+              <p class="form-hint" id="checkoutEmptyNote" hidden>Keranjang masih kosong — tambahkan tas dulu sebelum melanjutkan pembayaran.</p>
+              <p class="secure-note">Setelah pesanan dibuat, statusnya langsung jadi "Diproses". Kamu bisa cek di halaman Pesanan Kamu.</p>
+            </form>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">Nizar Taskala</div>
+        <p>Toko tas kulit dan kanvas. Kualitas terbaik untuk gaya kamu.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> Nizar Taskala</span>
+      <span>UAS Pemrograman Web 1 — Nomor Absen 17</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+
+
+
+
+
+

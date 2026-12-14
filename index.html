@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nizar Taskala - Tas Kulit &amp; Kanvas</title>
+  <meta name="description" content="Katalog produk tas kulit dan kanvas Nizar Taskala: lihat kategori, harga, dan ketersediaan produk, lalu tambahkan ke keranjang.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%232f4a3a'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='22' fill='%23f6f2ea' text-anchor='middle'%3ENT%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Nizar Taskala, kembali ke beranda">
+        <span class="brand-mark">NT</span>
+        <span class="brand-name">
+          NIZAR TASKALA
+          <small>Tas Kulit &amp; Kanvas</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="index.html" class="active" aria-current="page">Produk</a>
+        <a href="cart.html">Keranjang <span class="nav-badge" data-cart-count>0</span></a>
+        <a href="orders.html">Pesanan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Tas Kulit &amp; Kanvas</p>
+        <h1>Katalog produk tas</h1>
+        <p class="hero-lede">Temukan tas yang pas buat gaya kamu. Semua harga dan stok bisa langsung kamu cek di sini.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="catalogTitle">
+      <div class="container">
+        <div class="catalog-head">
+          <div>
+            <p class="eyebrow">Produk</p>
+            <h2 id="catalogTitle">Semua tas</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="container filter-inner">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="16" y1="16" x2="21" y2="21"></line>
+            </svg>
+            <label class="sr-only" for="searchInput">Cari produk tas</label>
+            <input id="searchInput" type="search" placeholder="Cari tas..." autocomplete="off">
+          </div>
+          <div class="chips" id="categoryChips" role="group" aria-label="Filter kategori"></div>
+          <p class="result-count" data-result-count></p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="product-grid" id="catalogGrid"></div>
+
+        <div class="empty-state" id="catalogEmpty" hidden>
+          <h3>Tidak ada produk yang cocok</h3>
+          <p>Coba kata kunci lain atau pilih kategori “Semua” untuk melihat seluruh katalog.</p>
+        </div>
+
+        <noscript>
+          <div class="empty-state">
+            <h3>JavaScript belum aktif</h3>
+            <p>Aktifkan JavaScript di browser agar katalog, keranjang, dan pembayaran bisa berjalan.</p>
+          </div>
+        </noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">Nizar Taskala</div>
+        <p>Toko tas kulit dan kanvas. Kualitas terbaik untuk gaya kamu.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> Nizar Taskala</span>
+      <span>UAS Pemrograman Web 1 — Nomor Absen 17</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal" id="variantModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="variantTitle">
+      <button class="modal-close" type="button" data-close aria-label="Tutup">×</button>
+      <div class="modal-photo" id="variantPhoto" hidden></div>
+      <p class="eyebrow" id="variantEyebrow">Rincian produk</p>
+      <h2 class="modal-title" id="variantTitle"></h2>
+      <p class="modal-sub" id="variantSub"></p>
+      <p class="modal-note" id="variantNote"></p>
+      <div class="variant-options" id="variantOptions"></div>
+      <button class="btn btn-primary btn-block" type="button" id="variantAdd">Tambah &amp; lanjut pembayaran</button>
+    </div>
+  </div>
+  </div>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+
+
+
+
+
